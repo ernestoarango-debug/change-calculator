@@ -1,14 +1,208 @@
-
 <!DOCTYPE html>
 <html>
   <head>
     <meta charset="utf-8">
     <title>Change Calculator</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 600px;
+        margin: 50px auto;
+        padding: 20px;
+        background: linear-gradient(135deg, #66ea9b 0%, #764ba2 100%);
+        min-height: 100vh;
+        position: relative;
+        overflow: hidden;
+      }
+      
+      /* Money sign background pattern */
+      body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: 
+          repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 100px,
+            rgba(255, 255, 255, 0.03) 100px,
+            rgba(255, 255, 255, 0.03) 200px
+          );
+        pointer-events: none;
+        z-index: 0;
+      }
+      
+      body::after {
+        content: '$ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 200%;
+        height: 200%;
+        font-size: 80px;
+        color: rgba(255, 255, 255, 0.05);
+        line-height: 150px;
+        word-spacing: 80px;
+        transform: rotate(-15deg);
+        pointer-events: none;
+        z-index: 0;
+        white-space: pre-wrap;
+      }
+      
+      .calculator {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        position: relative;
+        z-index: 1;
+      }
+      h1 {
+        color: #333;
+        text-align: center;
+        margin-top: 0;
+        font-size: 32px;
+      }
+      h1::before {
+        content: '💰 ';
+      }
+      h1::after {
+        content: ' 💰';
+      }
+      .input-group {
+        margin-bottom: 20px;
+      }
+      label {
+        display: block;
+        margin-bottom: 5px;
+        color: #555;
+        font-weight: bold;
+      }
+      input {
+        width: 100%;
+        padding: 12px;
+        font-size: 18px;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        box-sizing: border-box;
+        transition: border-color 0.3s;
+      }
+      input:focus {
+        outline: none;
+        border-color: #667eea;
+      }
+      button {
+        width: 100%;
+        padding: 15px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 18px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: transform 0.2s;
+      }
+      button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+      }
+      button:active {
+        transform: translateY(0);
+      }
+      #result {
+        margin-top: 25px;
+        padding: 20px;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        border-radius: 10px;
+        display: none;
+      }
+      .change-item {
+        padding: 15px;
+        margin-bottom: 12px;
+        background: white;
+        border-radius: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        transition: transform 0.2s;
+      }
+      .change-item:hover {
+        transform: translateX(5px);
+      }
+      .denomination {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        font-weight: bold;
+        color: #333;
+      }
+      .money-image {
+        width: 60px;
+        height: 40px;
+        object-fit: contain;
+      }
+      .coin-image {
+        width: 45px;
+        height: 45px;
+        object-fit: contain;
+      }
+      .count {
+        color: #667eea;
+        font-weight: bold;
+        font-size: 24px;
+        min-width: 40px;
+        text-align: right;
+      }
+      .total-change {
+        font-size: 24px;
+        font-weight: bold;
+        color: #667eea;
+        text-align: center;
+        margin-bottom: 20px;
+        padding: 20px;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+      .output-text {
+        padding: 10px;
+        margin: 5px 0;
+        background: white;
+        border-radius: 5px;
+        font-size: 16px;
+      }
+    </style>
   </head>
   <body>
-    <!-- Write your markup here -->
+    <div class="calculator">
+      <h1>Change Calculator</h1>
+      
+      <div class="input-group">
+        <label for="amount-due">Amount Due ($):</label>
+        <input type="number" id="amount-due" placeholder="0.00" step="0.01" min="0">
+      </div>
+      
+      <div class="input-group">
+        <label for="amount-received">Amount Received ($):</label>
+        <input type="number" id="amount-received" placeholder="0.00" step="0.01" min="0">
+      </div>
+      
+      <button id="calculate-change">Calculate Change</button>
+      
+      <div id="result">
+        <p id="dollars-output"></p>
+        <p id="quarters-output"></p>
+        <p id="dimes-output"></p>
+        <p id="nickels-output"></p>
+        <p id="pennies-output"></p>
+      </div>
+    </div>
 
-    <!-- Don't forget to add your <script> tag here -->
-
+    <script src="main.js"></script>
   </body>
 </html>
